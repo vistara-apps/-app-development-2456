@@ -1,46 +1,63 @@
-import React, { createContext, useContext, useState } from 'react'
+import React, { createContext, useContext, useState, useEffect } from 'react';
 
-const UserContext = createContext()
+const UserContext = createContext();
 
 export const useUser = () => {
-  const context = useContext(UserContext)
+  const context = useContext(UserContext);
   if (!context) {
-    throw new Error('useUser must be used within a UserProvider')
+    throw new Error('useUser must be used within a UserProvider');
   }
-  return context
-}
+  return context;
+};
 
 export const UserProvider = ({ children }) => {
-  const [user, setUser] = useState(null)
-  const [subscriptionTier, setSubscriptionTier] = useState('free') // free, fan, sponsor
+  const [user, setUser] = useState(null);
+  const [subscriptionTier, setSubscriptionTier] = useState('free');
 
   const login = (userData) => {
-    setUser(userData)
-    setSubscriptionTier(userData.subscriptionTier || 'free')
-  }
+    setUser(userData);
+    setSubscriptionTier(userData.subscriptionTier || 'free');
+    localStorage.setItem('clubconnect_user', JSON.stringify(userData));
+  };
 
   const logout = () => {
-    setUser(null)
-    setSubscriptionTier('free')
-  }
+    setUser(null);
+    setSubscriptionTier('free');
+    localStorage.removeItem('clubconnect_user');
+  };
 
-  const upgradeSubscription = (tier) => {
-    setSubscriptionTier(tier)
+  const updateSubscription = (tier) => {
+    setSubscriptionTier(tier);
     if (user) {
-      setUser({ ...user, subscriptionTier: tier })
+      const updatedUser = { ...user, subscriptionTier: tier };
+      setUser(updatedUser);
+      localStorage.setItem('clubconnect_user', JSON.stringify(updatedUser));
     }
-  }
+  };
+
+  useEffect(() => {
+    const storedUser = localStorage.getItem('clubconnect_user');
+    if (storedUser) {
+      const userData = JSON.parse(storedUser);
+      setUser(userData);
+      setSubscriptionTier(userData.subscriptionTier || 'free');
+    }
+  }, []);
+
+  const value = {
+    user,
+    subscriptionTier,
+    login,
+    logout,
+    updateSubscription,
+    isAuthenticated: !!user,
+    hasFanAccess: subscriptionTier === 'fan' || subscriptionTier === 'sponsor',
+    hasSponsorAccess: subscriptionTier === 'sponsor',
+  };
 
   return (
-    <UserContext.Provider value={{
-      user,
-      subscriptionTier,
-      login,
-      logout,
-      upgradeSubscription,
-      isLoggedIn: !!user
-    }}>
+    <UserContext.Provider value={value}>
       {children}
     </UserContext.Provider>
-  )
-}
+  );
+};

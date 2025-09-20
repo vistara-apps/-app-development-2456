@@ -12,10 +12,10 @@ export function usePaymentContext() {
     if (isLoading) throw new Error("wallet is loading");
     
     const baseClient = axios.create({
-        baseURL: "https://payments.vistara.dev",
-        headers: {
-            "Content-Type": "application/json",
-        },
+      baseURL: "https://payments.vistara.dev",
+      headers: {
+        "Content-Type": "application/json",
+      },
     });
     
     const apiClient = withPaymentInterceptor(baseClient, walletClient);
@@ -30,14 +30,5 @@ export function usePaymentContext() {
     return decoded;
   }, [walletClient, isError, isLoading]);
 
-  const processSubscription = useCallback(async (tier) => {
-    const amounts = {
-      fan: "$5.00",
-      sponsor: "$50.00"
-    };
-    
-    return await createSession(amounts[tier]);
-  }, [createSession]);
-
-  return { createSession, processSubscription };
+  return { createSession };
 }

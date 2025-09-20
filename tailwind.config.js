@@ -7,15 +7,28 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: 'hsl(210, 80%, 50%)',
         accent: 'hsl(160, 70%, 50%)',
-        background: 'hsl(220, 10%, 98%)',
-        surface: 'hsl(0, 0%, 100%)',
         border: 'hsl(220, 20%, 85%)',
+        primary: 'hsl(210, 80%, 50%)',
+        surface: 'hsl(0, 0%, 100%)',
+        background: 'hsl(220, 10%, 98%)',
         'text-primary': 'hsl(220, 20%, 15%)',
         'text-secondary': 'hsl(220, 20%, 35%)',
+        purple: {
+          50: '#f5f3ff',
+          100: '#ede9fe',
+          200: '#ddd6fe',
+          300: '#c4b5fd',
+          400: '#a78bfa',
+          500: '#8b5cf6',
+          600: '#7c3aed',
+          700: '#6d28d9',
+          800: '#5b21b6',
+          900: '#4c1d95',
+        },
       },
       borderRadius: {
+        'xs': '4px',
         'sm': '6px',
         'md': '10px',
         'lg': '16px',
@@ -34,18 +47,8 @@ export default {
         'modal': '0 12px 32px hsla(220, 20%, 10%, 0.16)',
       },
       animation: {
-        'fade-in': 'fadeIn 250ms cubic-bezier(0.215, 0.610, 0.355, 1.000)',
-        'slide-up': 'slideUp 400ms cubic-bezier(0.215, 0.610, 0.355, 1.000)',
-      },
-      keyframes: {
-        fadeIn: {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' },
-        },
-        slideUp: {
-          '0%': { transform: 'translateY(20px)', opacity: '0' },
-          '100%': { transform: 'translateY(0)', opacity: '1' },
-        },
+        'bounce-slow': 'bounce 3s infinite',
+        'pulse-slow': 'pulse 3s infinite',
       },
     },
   },

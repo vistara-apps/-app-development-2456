@@ -1,5 +1,4 @@
-import React from 'react'
-import { clsx } from 'clsx'
+import React from 'react';
 
 const Card = ({ 
   children, 
@@ -7,45 +6,22 @@ const Card = ({
   className = '',
   ...props 
 }) => {
-  const variants = {
-    default: 'bg-surface border border-border shadow-card',
-    withImage: 'bg-surface border border-border shadow-card overflow-hidden',
-    elevated: 'bg-surface border border-border shadow-modal'
-  }
+  const baseClasses = 'bg-surface rounded-lg border border-border transition-all duration-150';
   
-  const classes = clsx(
-    'rounded-lg',
-    variants[variant],
-    className
-  )
+  const variants = {
+    default: 'shadow-card',
+    withImage: 'overflow-hidden shadow-card',
+    elevated: 'shadow-modal hover:shadow-lg',
+    glass: 'glass-effect',
+  };
+  
+  const classes = `${baseClasses} ${variants[variant]} ${className}`;
   
   return (
     <div className={classes} {...props}>
       {children}
     </div>
-  )
-}
+  );
+};
 
-const CardHeader = ({ children, className = '' }) => (
-  <div className={clsx('p-6 pb-4', className)}>
-    {children}
-  </div>
-)
-
-const CardContent = ({ children, className = '' }) => (
-  <div className={clsx('p-6 pt-0', className)}>
-    {children}
-  </div>
-)
-
-const CardFooter = ({ children, className = '' }) => (
-  <div className={clsx('p-6 pt-4', className)}>
-    {children}
-  </div>
-)
-
-Card.Header = CardHeader
-Card.Content = CardContent
-Card.Footer = CardFooter
-
-export default Card
+export default Card;
